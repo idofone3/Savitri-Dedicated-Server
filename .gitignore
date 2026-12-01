@@ -1,0 +1,8 @@
+.env
+*.env
+*.secret
+*.key
+*.ul
+*.alf
+playit-secret
+server-linux.tar.gz
