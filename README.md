@@ -3,19 +3,22 @@
 Headless Unity dedicated server image for the Savitri game repo. The Android
 client build stays in `idofone3/Savitri` and is not used here.
 
-## Current blocker
+## Networking stack
 
-The inspected Unity project (`C:\Games\Savitri`, branch `main`) contains **no
-multiplayer networking system**: no Netcode for GameObjects, Mirror, Fish-Net,
-Photon, or Steam packages, and no network scripts. This repository sets up the
-server hosting pipeline only. It does not create netcode and cannot make the
-game multiplayer until a networking package and server-side network manager
-are added to the Unity project.
+The game repo now uses **Netcode for GameObjects 2.14.0 + Unity Transport 2.6.0**
+over UDP. The night joystick scene has a `NetworkManager` whose bootstrap starts
+`NetworkManager.StartServer()` automatically under `UNITY_SERVER` and reads the
+port from `-port 7777`. Players use the Joystick Pack stick and the on-screen
+jump button; player movement is synchronized via `NetworkTransform`.
 
-Pick a netcode, then wire its server startup into the project's `UNITY_SERVER`
-code path. Unity 6 defines `UNITY_SERVER` for dedicated-server builds. The
-server executable is launched with `-port 7777`; the netcode transport must
-read that port.
+This image runs that dedicated-server build. It does not contain the Android
+client or any APK.
+
+## Scope
+
+Player transforms and jumping are networked. Horror entities, collectibles, and
+win conditions still need to be converted to `NetworkVariable`/RPCs in the game
+repo as later work.
 
 ## How the pieces fit
 
