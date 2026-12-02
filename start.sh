@@ -11,7 +11,7 @@ fi
 
 if [[ -n "${SECRET_KEY:-}" ]]; then
   echo "Starting playit.gg UDP agent for localhost:${PORT}"
-  /usr/local/bin/playit &
+  /usr/local/bin/playit --secret "$SECRET_KEY" &
 else
   echo "SECRET_KEY is not set - playit.gg tunnel disabled."
 fi
