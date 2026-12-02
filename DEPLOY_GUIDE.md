@@ -14,11 +14,15 @@ to the playit address, not the Railway domain.
 
 1. Sign in at `https://playit.gg`.
 2. Create an agent and copy its **secret key**.
-3. In the playit dashboard add a tunnel:
+3. In the playit dashboard add a tunnel **on that same agent**:
    - Protocol: **UDP**
    - Local address: `127.0.0.1`
    - Local port: `7777`
 4. Note the generated address, e.g. `something.playit.gg:12345`.
+
+The Railway log line `playit connected; tunnels loaded ... tunnel_count=0` means
+the agent connected but no tunnel is assigned to it. Create the tunnel on the
+agent whose ID is printed in that log, not on a different/local agent.
 
 ## 3. Deploy on Railway
 
