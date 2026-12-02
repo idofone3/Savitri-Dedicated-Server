@@ -39,9 +39,12 @@ agent whose ID is printed in that log, not on a different/local agent.
 ## 4. Connect clients
 
 1. Build the Android APK or Windows client from `idofone3/Savitri`.
-2. Launch the client, enter a name, then enter the playit address from step 2.
-3. Click **Client**. Do **not** click Host — Railway is the host.
-4. Each client sees **"X joined"** and the other capsule, with live movement.
+2. Launch the client, enter a name, then click **Connect**. Address/port default
+   to the playit tunnel (`147.185.221.221:32091`).
+3. The room browser lists rooms with host name, members, and ping. One player
+   clicks **Create Room**; others click **Join** on that room.
+4. The host clicks **Start Game** in the room lobby. Gameplay unlocks for that
+   room only. There is no local host mode.
 
 ## 5. Verify
 
