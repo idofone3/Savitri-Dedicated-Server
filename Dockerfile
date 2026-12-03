@@ -19,12 +19,8 @@ RUN curl -fsSL -o /usr/local/bin/playit \
 
 RUN mkdir -p /opt/server
 
-# Public artifact published by the game repo's Linux Dedicated Server workflow.
-ADD https://github.com/idofone3/Savitri/releases/download/server-latest/server-linux.tar.gz /tmp/server-linux.tar.gz
-RUN tar -xzf /tmp/server-linux.tar.gz -C /opt/server \
-    && rm -f /tmp/server-linux.tar.gz \
-    && chmod +x /opt/server/SavitriServer.x86_64
-
+# The server artifact is downloaded at container start by start.sh so every
+# deploy picks up the newest game-repo release without an image rebuild.
 COPY start.sh /opt/server/start.sh
 RUN chmod +x /opt/server/start.sh
 
@@ -32,5 +28,6 @@ EXPOSE 7777/udp
 
 ENV SERVER_PORT=7777
 ENV SERVER_EXECUTABLE=/opt/server/SavitriServer.x86_64
+ENV SERVER_ARTIFACT_URL=https://github.com/idofone3/Savitri/releases/download/server-latest/server-linux.tar.gz
 
 CMD ["/opt/server/start.sh"]

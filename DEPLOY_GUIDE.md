@@ -18,7 +18,8 @@ to the playit address, not the Railway domain.
    - Protocol: **UDP**
    - Local address: `127.0.0.1`
    - Local port: `7777`
-4. Note the generated address, e.g. `something.playit.gg:12345`.
+4. Note the generated address, e.g. `dismissed-panel.tun.ply.gg:32091`.
+   Prefer the hostname over the raw IP (`147.185.221.221`) — playit can move the IP.
 
 The Railway log line `playit connected; tunnels loaded ... tunnel_count=0` means
 the agent connected but no tunnel is assigned to it. Create the tunnel on the
@@ -40,7 +41,7 @@ agent whose ID is printed in that log, not on a different/local agent.
 
 1. Build the Android APK or Windows client from `idofone3/Savitri`.
 2. Launch the client, enter a name, then click **Connect**. Address/port default
-   to the playit tunnel (`147.185.221.221:32091`).
+   to the playit tunnel (`dismissed-panel.tun.ply.gg:32091`).
 3. The room browser lists rooms with host name, members, and ping. One player
    clicks **Create Room**; others click **Join** on that room.
 4. The host clicks **Start Game** in the room lobby. Gameplay unlocks for that

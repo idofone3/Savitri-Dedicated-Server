@@ -3,11 +3,13 @@ set -euo pipefail
 
 PORT="${SERVER_PORT:-7777}"
 EXE="${SERVER_EXECUTABLE:-/opt/server/SavitriServer.x86_64}"
+ARTIFACT="${SERVER_ARTIFACT_URL:-https://github.com/idofone3/Savitri/releases/download/server-latest/server-linux.tar.gz}"
 
-if [[ ! -x "$EXE" ]]; then
-  echo "Server executable not found or not executable: $EXE" >&2
-  exit 1
-fi
+echo "Fetching latest server artifact from game repo..."
+curl -fsSL -o /tmp/server-linux.tar.gz "$ARTIFACT"
+tar -xzf /tmp/server-linux.tar.gz -C /opt/server
+chmod +x "$EXE"
+rm -f /tmp/server-linux.tar.gz
 
 if [[ -n "${SECRET_KEY:-}" ]]; then
   echo "Starting playit.gg UDP agent for localhost:${PORT}"
